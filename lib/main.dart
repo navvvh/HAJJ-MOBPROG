@@ -4,11 +4,11 @@ import '../screens/home_screen.dart';
 import '../screens/newsfeed_screen.dart';
 
 void main() {
-  runApp(const MainApp());
+  runApp(const MacaraigFacebook());
 }
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+class MacaraigFacebook extends StatelessWidget {
+  const MacaraigFacebook({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -16,10 +16,10 @@ class MainApp extends StatelessWidget {
       designSize: const Size(412, 715),
       minTextAdapt: true,
       splitScreenMode: true,
-      builder: (context, child) {
+      builder: (_, child) {
         return MaterialApp (
           debugShowCheckedModeBanner: false,
-          title: 'Vhan Hajj A Macaraig',
+          title: 'Facebook Replication',
           initialRoute: '/home',
           routes: {
             '/newsfeed': (context) => const NewsfeedScreen(),
