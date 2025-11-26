@@ -1,3 +1,4 @@
+# ...existing code...
 name: macaraig_mobprog
 description: "A new Flutter project."
 publish_to: 'none'
@@ -10,6 +11,7 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_screenutil: ^5.9.3
+  image_picker: ^0.8.7+4
 
 dev_dependencies:
   flutter_test:
@@ -24,9 +26,9 @@ flutter:
   fonts:
     - family: Klavika
       fonts:
-        - asset: assets/fonts/Klavika-Regular.otf
+        - asset: assets/fonts/KlavikaBoldBold.otf
     - family: Frutiger
       fonts:
-        - asset: assets/fonts/FrutigerLTPro-Roman.otf
+        - asset: assets/fonts/FrutigerLTStd-Roman.otf
 
   uses-material-design: true
