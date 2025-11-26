@@ -19,7 +19,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        shadowColor: FB_TEXT_COLOR_WHITE,
+        shadowColor: FB_TEXT_COLOR_PRIMARY,
         elevation: 2,
         title: CustomFont(
           text: 'facebook',
