@@ -1,63 +1,27 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import './constants.dart';
-import '../screens/newsfeed_screen.dart';
-import '../widgets/custom_font.dart';
+import '../widgets/newsfeed_card.dart';
 
-class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
-
-  @override
-  State<HomeScreen> createState() => HomeScreenState();
-}
-
-class HomeScreenState extends State<HomeScreen> {
-  int _selectedIndex = 0;
-  final PageController _pageController = PageController();
+class NewsFeedScreen extends StatelessWidget {
+  const NewsFeedScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        shadowColor: FB_TEXT_COLOR_WHITE,
-        elevation: 2,
-        title: CustomFont(
-          text: 'facebook',
-          fontSize: ScreenUtil().setSp(25),
-          color: FB_PRIMARY,
-          fontFamily: 'Klavika',
+    return ListView(
+      children: const [
+        NewsFeedCard(
+          userName: 'Cyrus Robles',
+          postContent: 'Kamusta',
+          numOfLikes: 100,
+          date: 'October 11',
         ),
-      ),
-      body: PageView(
-        controller: _pageController,
-        children: const <Widget>[NewsFeedScreen()],
-        onPageChanged: (page) {
-          setState(() {
-            _selectedIndex = page;
-          });
-        },
-      ),
-      bottomNavigationBar: BottomNavigationBar(
-        showSelectedLabels: false, // selected item
-        showUnselectedLabels: false, // unselected item
-        onTap: _onTappedBar,
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.notifications),
-            label: 'Notifications',
-          ),
-        ],
-        selectedItemColor: FB_PRIMARY,
-        currentIndex: _selectedIndex,
-      ),
+        NewsFeedCard(
+          userName: 'Roben Juanatas',
+          postContent: 'Kicking off the holiday season with ICpEP-NCR!',
+          numOfLikes: 200,
+          hasImage: true,
+          date: 'December 2',
+        ),
+      ],
     );
-  }
-
-  void _onTappedBar(int value) {
-    setState(() {
-      _selectedIndex = value;
-    });
-    _pageController.jumpToPage(value);
   }
 }
