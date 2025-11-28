@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../screens/home_screen.dart';
-import '../screens/newsfeed_screen.dart';
-void main() {
-  runApp(const MacaraigFacebook());
-}
+import '/screens/home_screen.dart' as home;
 
-class MacaraigFacebook extends StatelessWidget {
-  const MacaraigFacebook({super.key});
+void main() => runApp(const RoblesFacebook());
+
+class RoblesFacebook extends StatelessWidget {
+  const RoblesFacebook({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -16,16 +14,19 @@ class MacaraigFacebook extends StatelessWidget {
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (_, child) {
-        return MaterialApp (
+        return MaterialApp(
           debugShowCheckedModeBanner: false,
           title: 'Facebook Replication',
           initialRoute: '/home',
           routes: {
-            '/newsfeed': (context) => const NewsFeedScreen(),
-            '/home': (context) => const HomeScreen(),
+            '/newsfeed': (context) => Scaffold(
+              appBar: AppBar(title: const Text('Newsfeed')),
+              body: const Center(child: Text('Newsfeed')),
+            ),
+            '/home': (context) => const home.HomeScreen(),
           },
         );
-      }
+      },
     );
   }
 }
