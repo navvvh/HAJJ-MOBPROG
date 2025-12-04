@@ -138,14 +138,9 @@ class NewsFeedCard extends StatelessWidget {
                   padding: EdgeInsets.fromLTRB(ScreenUtil().setSp(10), 0, 0, 0),
                   alignment: Alignment.centerLeft,
                   height: ScreenUtil().setHeight(25),
-                  width: ScreenUtil().setWidth(230), // Adjusted based on context
+                  width: ScreenUtil().setWidth(230), 
                   decoration: BoxDecoration(
                     color: Colors.grey[200],
-
-
-
-
-                    
                     borderRadius: BorderRadius.all(
                       Radius.circular(ScreenUtil().setSp(10)),
                     ),
