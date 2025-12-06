@@ -25,6 +25,7 @@ class NewsFeedCard extends StatelessWidget {
       margin: EdgeInsets.all(ScreenUtil().setSp(10)),
       child: Padding(
         
+        
         padding: EdgeInsets.all(ScreenUtil().setSp(10)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
