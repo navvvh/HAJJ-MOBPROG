@@ -7,11 +7,14 @@ class Notification extends StatelessWidget {
     super.key,
     required this.name,
     required this.post,
-    required this.description});
+    required this.description,
+    required this.date, // nag add ako ng date
+  });
 
   final String name;
   final String post;
   final String description;
+  final String date; // d2 din 
 
   @override
   Widget build(BuildContext context) {
@@ -26,27 +29,29 @@ class Notification extends StatelessWidget {
           SizedBox(
             width: ScreenUtil().setWidth(10),
           ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              CustomFont(
-                text: name,
-                fontSize: ScreenUtil().setSp(20),
-                color: Colors.black,
-                fontWeight: FontWeight.w800,
-              ),
-              CustomFont(
-                text: 'Posted: $post',
-                fontSize: ScreenUtil().setSp(13),
-                color: Colors.black,
-              ),
-              CustomFont(
-                text: description,
-                fontSize: ScreenUtil().setSp(12),
-                color: Colors.black,
-                fontStyle: FontStyle.italic,
-              ),
-            ],
+          Expanded(  //used expanded para di mag overflow
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CustomFont(
+                  text: name,
+                  fontSize: ScreenUtil().setSp(20),
+                  color: Colors.black,
+                  fontWeight: FontWeight.w800,
+                ),
+                CustomFont(
+                  text: '$post • $date', //nilagay ko yung date
+                  fontSize: ScreenUtil().setSp(13),
+                  color: Colors.black,
+                ),
+                CustomFont(
+                  text: description,
+                  fontSize: ScreenUtil().setSp(12),
+                  color: Colors.black,
+                  fontStyle: FontStyle.italic,
+                ),
+              ],
+            ),
           ),
           const Spacer(),
           const Icon(Icons.more_horiz),
