@@ -1,7 +1,5 @@
 import '../widgets/notification.dart' as notif;
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../widgets/constants.dart';
 
 final List<Map<String, String>> notificationData = const [
   {'name': 'Cyrus Robles', 'post': '1 min ago', 'description': 'liked your post.'},
@@ -27,27 +25,15 @@ class _NotificationScreenState extends State<NotificationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        shadowColor: FB_TEXT_COLOR_PRIMARY,
-        elevation: 2,
-        title: Text(
-          'Notifications',
-          style: TextStyle(
-            fontSize: ScreenUtil().setSp(20),
-            color: FB_TEXT_COLOR_PRIMARY,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ),
-      body: ListView.builder(
+      body: ListView.builder( // i used listview.builder para sa list of notifications
         itemCount: notificationData.length,
         itemBuilder: (context, index) {
           final notification = notificationData[index];
-          return notif.Notification(
+          return notif.Notification( // 
             name: notification['name']!,
             post: notification['post']!,
             description: notification['description']!,
-            date: notification['post']!, // Pass the date value here
+            date: notification['post']!, 
           );
         },
       ),
