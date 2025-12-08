@@ -24,16 +24,16 @@ class _HomeScreenState extends State<HomeScreen> {
   final PageController _pageController = PageController(); 
 
   
-  String getAppBarTitle() { //enhancement 2 code?
+  String getAppBarTitle() { //enhancement 2?
     switch (_selectedIndex) {
       case 0:
         return 'Hajjima'; // enchancement 4
       case 1:
-        return 'Notifications'; // name sa notif 
+        return 'Notifications'; 
       case 2:
-        return 'Profile'; // name sa profile
+        return 'Profile'; 
       default:
-        return 'Hajjima'; // default name
+        return 'Hajjima'; 
     }
   }
 
