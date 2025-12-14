@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ProfileScreen extends StatefulWidget{
   const ProfileScreen ({super.key});
@@ -34,13 +35,29 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
                 Positioned(
                   bottom: -50,
-                  left: 20,
-                  child: CircleAvatar(
-                    radius: 50,
-                    backgroundImage: AssetImage('assets/profile_picture.jpg'),
-
-                    
-                  ),
+                  left: ScreenUtil().setWidth(20),
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      const CircleAvatar(
+                        radius: 50,
+                        backgroundImage: NetworkImage(''),
+                      ),
+                      Positioned(
+                        bottom: 0,
+                        right: 0,
+                        child: CircleAvatar(
+                          radius: 15,
+                          backgroundColor: Colors.grey[300],
+                          child: const Icon(
+                            Icons.camera_alt,
+                            size: 16,
+                            color: Colors.black,
+                          ),
+                        ),
+                      ),
+                    ],
+                  )
                 ),
               ],
             )
