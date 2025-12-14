@@ -38,6 +38,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   child: CircleAvatar(
                     radius: 50,
                     backgroundImage: AssetImage('assets/profile_picture.jpg'),
+
+                    
                   ),
                 ),
               ],
