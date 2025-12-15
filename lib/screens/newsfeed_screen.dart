@@ -51,7 +51,6 @@ class NewsFeedScreen extends StatelessWidget {
           userName: 'Pokemon',
           postContent: 'HELLO PO!!!!!!!!',
           numOfLikes: 150,
-          
           hasImage: false,
           date: 'November 28',
           profileImage: "https://assets.vogue.com/photos/69022417bcffe9126391ad61/master/w_2560%2Cc_limit/GettyImages-2151811666.jpg",

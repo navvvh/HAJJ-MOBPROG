@@ -2,87 +2,90 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'custom_font.dart';
 
-// ignore: must_be_immutable
-class CustomButton extends StatefulWidget {
+class CustomButton extends StatelessWidget {
   final String buttonType;
   final String buttonName;
   final Color fontColor;
   final Color outlineColor;
-  final VoidCallback onPressed;
+  final VoidCallback onPressed; 
 
   const CustomButton({
     super.key,
     this.buttonType = 'elevated',
     required this.buttonName,
-    this.fontColor = Colors.black,
+    this.fontColor = Colors.white, 
     required this.onPressed,
     this.outlineColor = Colors.black,
   });
 
   @override
-  State<CustomButton> createState() => _CustomButtonState();
-}
-
-class _CustomButtonState extends State<CustomButton> {
-  @override
   Widget build(BuildContext context) {
-    final buttonType = widget.buttonType.toLowerCase();
+    final double paddingHorizontal = ScreenUtil().setWidth(30);
+    final double paddingVertical = ScreenUtil().setHeight(10);
+    final double borderRadius = ScreenUtil().setSp(10);
 
-    if (buttonType == 'outlined') {
-      return OutlinedButton(
-        onPressed: widget.onPressed,
-        style: OutlinedButton.styleFrom(
-          padding: EdgeInsets.symmetric(
-            horizontal: ScreenUtil().setWidth(30),
-            vertical: ScreenUtil().setHeight(10),
+    
+    switch (buttonType) {
+      case 'outlined':
+        return OutlinedButton(
+          onPressed: onPressed,
+          style: OutlinedButton.styleFrom(
+            padding: EdgeInsets.symmetric(
+              horizontal: paddingHorizontal,
+              vertical: paddingVertical,
+            ),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(borderRadius),
+            ),
+            side: BorderSide(color: outlineColor),
           ),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
+          child: CustomFont(
+            text: buttonName,
+            fontSize: ScreenUtil().setSp(12),
+            color: fontColor,
           ),
-          side: BorderSide(color: widget.outlineColor),
-        ),
-        child: CustomFont(
-          text: widget.buttonName,
-          fontSize: ScreenUtil().setSp(12),
-          color: widget.fontColor,
-        ),
-      );
-    } else if (buttonType == 'text') {
-      return TextButton(
-        onPressed: widget.onPressed,
-        style: TextButton.styleFrom(
-          padding: EdgeInsets.symmetric(
-            horizontal: ScreenUtil().setWidth(30),
-            vertical: ScreenUtil().setHeight(10),
+        );
+      
+      case 'text':
+        return TextButton(
+          onPressed: onPressed,
+          style: TextButton.styleFrom(
+            padding: EdgeInsets.symmetric(
+              horizontal: paddingHorizontal,
+              vertical: paddingVertical,
+            ),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(borderRadius),
+            ),
           ),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
+          child: CustomFont(
+            text: buttonName,
+            fontSize: ScreenUtil().setSp(12),
+            color: fontColor,
           ),
-        ),
-        child: CustomFont(
-          text: widget.buttonName,
-          fontSize: ScreenUtil().setSp(12),
-          color: widget.fontColor,
-        ),
-      );
-    } else {
-      return ElevatedButton(
-        onPressed: widget.onPressed,
-        style: ElevatedButton.styleFrom(
-          padding: EdgeInsets.symmetric(
-            horizontal: ScreenUtil().setWidth(30),
-            vertical: ScreenUtil().setHeight(10),
+        );
+
+      case 'elevated':
+      default:
+        return ElevatedButton(
+          onPressed: onPressed,
+          style: ElevatedButton.styleFrom(
+            padding: EdgeInsets.symmetric(
+              horizontal: paddingHorizontal,
+              vertical: paddingVertical,
+            ),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(borderRadius),
+            ),
+            backgroundColor: outlineColor, 
           ),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
+          child: CustomFont(
+            text: buttonName,
+            fontSize: ScreenUtil().setSp(12),
+            color: fontColor,
+            fontWeight: FontWeight.bold,
           ),
-        ),
-        child: CustomFont(
-          text: widget.buttonName,
-          fontSize: ScreenUtil().setSp(12),
-          color: widget.fontColor,
-        ),
-      );
+        );
     }
   }
 }

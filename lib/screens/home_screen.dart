@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:macaraig_mobprog/screens/profile_screen.dart';
 import '../widgets/constants.dart';
 import '../screens/newsfeed_screen.dart';
 import '../screens/notification_screen.dart'; 
 import '../widgets/custom_font.dart';
+import '../screens/profile_screen.dart';
+
+
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -18,7 +22,7 @@ class _HomeScreenState extends State<HomeScreen> {
   final List<Widget> _screens = const <Widget>[
     NewsFeedScreen(), 
     NotificationScreen(), // nag add ako ng notif page
-    Center(child: Text('Profile Screen')), // placeholder for profile screen
+    const ProfileScreen(),
   ];
 
   final PageController _pageController = PageController(); 
@@ -31,7 +35,7 @@ class _HomeScreenState extends State<HomeScreen> {
       case 1:
         return 'Notifications'; 
       case 2:
-        return 'Profile'; 
+        return 'Vhan Hajj Macaraig'; 
       default:
         return 'Hajjima'; 
     }
