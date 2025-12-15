@@ -5,7 +5,7 @@ import '../widgets/constants.dart';
 import '../screens/newsfeed_screen.dart';
 import '../screens/notification_screen.dart'; 
 import '../widgets/custom_font.dart';
-import '../screens/profile_screen.dart';
+
 
 
 
