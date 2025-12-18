@@ -75,6 +75,8 @@ class DetailScreen extends StatelessWidget{
                             ),
                             Icon(
                               Icons.public,
+
+                              
                               
                             )
                             ],
