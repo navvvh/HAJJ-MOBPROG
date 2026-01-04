@@ -1,5 +1,5 @@
-import '../widgets/notification.dart' as notif;
 import 'package:flutter/material.dart';
+import '../widgets/custom_info.dart' as notif;
 
 final List<Map<String, String>> notificationData = const [
   {'name': 'Cyrus Robles', 'post': '1 min ago', 'description': 'liked your post.'},
@@ -14,26 +14,26 @@ final List<Map<String, String>> notificationData = const [
   {'name': 'Merge.It', 'post': 'Last month', 'description': 'approved your post.'},
 ];
 
-class NotificationScreen extends StatefulWidget {
+class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});
 
   @override
-  State<NotificationScreen> createState() => _NotificationScreenState();
-}
-
-class _NotificationScreenState extends State<NotificationScreen> {
-  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: ListView.builder( // i used listview.builder para sa list of notifications
+      appBar: AppBar(
+        title: const Text('Notifications'),
+        centerTitle: true,
+      ),
+      body: ListView.builder(
         itemCount: notificationData.length,
         itemBuilder: (context, index) {
           final notification = notificationData[index];
-          return notif.Notification( // 
+          return notif.AppNotification(
             name: notification['name']!,
             post: notification['post']!,
             description: notification['description']!,
-            date: notification['post']!, 
+            date: notification['post']!,
+            numOfLikes: 0,
           );
         },
       ),
