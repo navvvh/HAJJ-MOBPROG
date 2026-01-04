@@ -1,19 +1,17 @@
-import 'package:macaraig_mobprog/widgets/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
+import '../widgets/constants.dart';
 import '../widgets/custom_font.dart';
 
-// ignore: must_be_immutable
-class DetailScreen extends StatelessWidget {
+class DetailScreen extends StatefulWidget {
   final String username;
   final String postContent;
-  int numOfLikes;
+  final int numOfLikes;
   final String date;
   final String imageUrl;
   final String profileImageUrl;
 
-  DetailScreen({
+  const DetailScreen({
     super.key,
     required this.username,
     required this.postContent,
@@ -24,149 +22,87 @@ class DetailScreen extends StatelessWidget {
   });
 
   @override
+  State<DetailScreen> createState() => _DetailScreenState();
+}
+
+class _DetailScreenState extends State<DetailScreen> {
+  late int currentLikes;
+
+  @override
+  void initState() {
+    super.initState();
+    currentLikes = widget.numOfLikes;
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
         centerTitle: true,
         title: CustomFont(
-          text: username,
-          fontSize: ScreenUtil().setSp(20),
+          text: widget.username, 
+          fontSize: ScreenUtil().setSp(18), 
           color: Colors.black,
+          fontWeight: FontWeight.bold,
         ),
       ),
-      body: Container(
-        color: Colors.white,
-        height: ScreenUtil().screenHeight,
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              (imageUrl == '')
-                  ? SizedBox(
-                      height: ScreenUtil().setHeight(0),
-                    )
-                  : Image.network(imageUrl),
-              SizedBox(
-                height: ScreenUtil().setHeight(20),
-              ),
-              Container(
-                padding: EdgeInsets.symmetric(
-                    horizontal: ScreenUtil().setWidth(20)),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    (profileImageUrl == '')
-                        ? const Icon(Icons.person)
-                        : CircleAvatar(
-                            radius: ScreenUtil().setSp(25),
-                            backgroundImage:
-                                NetworkImage(profileImageUrl),
-                          ),
-                    SizedBox(
-                      width: ScreenUtil().setWidth(10),
-                    ),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        CustomFont(
-                          text: username,
-                          fontSize: ScreenUtil().setSp(20),
-                          color: Colors.black,
-                          fontWeight: FontWeight.bold,
-                        ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            CustomFont(
-                              text: date,
-                              fontSize: ScreenUtil().setSp(15),
-                              color: Colors.grey,
-                            ),
-                            SizedBox(
-                              width: ScreenUtil().setWidth(3),
-                            ),
-                            Icon(
-                              Icons.public,
-                              color: Colors.grey,
-                              size: ScreenUtil().setSp(18),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                    Spacer(),
-                    Icon(Icons.more_horiz),
-                  ],
-                ),
-              ),
-              SizedBox(
-                height: ScreenUtil().setHeight(15),
-              ),
-              Container(
-                padding: EdgeInsets.symmetric(
-                    horizontal: ScreenUtil().setWidth(20)),
-                alignment: Alignment.centerLeft,
-                child: CustomFont(
-                  text: postContent,
-                  fontSize: ScreenUtil().setSp(18),
-                  color: Colors.black,
-                ),
-              ),
-              SizedBox(
-                height: ScreenUtil().setHeight(30),
-              ),
-              Divider(),
-              Container(
-                padding: EdgeInsets.symmetric(
-                    horizontal: ScreenUtil().setWidth(20)),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    TextButton.icon(
-                      onPressed: () {
-                        print('Liked');
-                      },
-                      icon: const Icon(
-                        Icons.thumb_up,
-                        color: FB_DARK_PRIMARY,
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            if (widget.imageUrl.isNotEmpty) 
+              Image.network(widget.imageUrl, width: double.infinity, fit: BoxFit.cover),
+            Padding(
+              padding: EdgeInsets.all(ScreenUtil().setSp(15)),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      CircleAvatar(
+                        backgroundImage: widget.profileImageUrl.isNotEmpty 
+                            ? NetworkImage(widget.profileImageUrl) 
+                            : null,
+                        child: widget.profileImageUrl.isEmpty ? const Icon(Icons.person) : null,
                       ),
-                      label: CustomFont(
-                        text: (numOfLikes == 0)
-                            ? 'Like'
-                            : numOfLikes.toString(),
-                        fontSize: ScreenUtil().setSp(12),
-                        color: FB_DARK_PRIMARY,
+                      SizedBox(width: 10),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          CustomFont(text: widget.username, fontWeight: FontWeight.bold, fontSize: ScreenUtil().setSp(16), color: FB_DARK_PRIMARY),
+                          CustomFont(text: widget.date, fontSize: ScreenUtil().setSp(12), color: FB_DARK_PRIMARY),
+                        ],
                       ),
-                    ),
-                    TextButton.icon(
-                      onPressed: () {},
-                      icon: const Icon(
-                        Icons.comment,
-                        color: FB_DARK_PRIMARY,
+                    ],
+                  ),
+                  SizedBox(height: 15),
+                  CustomFont(text: widget.postContent, fontSize: ScreenUtil().setSp(16), color: FB_DARK_PRIMARY),
+                  const Divider(height: 30),
+                  
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: [
+                      TextButton.icon(
+                        onPressed: () => setState(() => currentLikes++),
+                        icon: const Icon(Icons.thumb_up_alt_outlined, color: FB_DARK_PRIMARY),
+                        label: CustomFont(text: currentLikes.toString(), fontSize: ScreenUtil().setSp(14), color: FB_DARK_PRIMARY),
                       ),
-                      label: CustomFont(
-                        text: 'Comment',
-                        fontSize: ScreenUtil().setSp(12),
-                        color: FB_DARK_PRIMARY,
+                      TextButton.icon(
+                        onPressed: () {},
+                        icon: const Icon(Icons.chat_bubble_outline, color: FB_DARK_PRIMARY),
+                        label: CustomFont(text: "Comment", fontSize: ScreenUtil().setSp(14), color: FB_DARK_PRIMARY),
                       ),
-                    ),
-                    TextButton.icon(
-                      onPressed: () {},
-                      icon: const Icon(
-                        Icons.redo,
-                        color: FB_DARK_PRIMARY,
+                      TextButton.icon(
+                        onPressed: () {},
+                        icon: const Icon(Icons.redo, color: FB_DARK_PRIMARY),
+                        label: CustomFont(text: "Share", fontSize: ScreenUtil().setSp(14), color: FB_DARK_PRIMARY),
                       ),
-                      label: CustomFont(
-                        text: 'Share',
-                        fontSize: ScreenUtil().setSp(12),
-                        color: FB_DARK_PRIMARY,
-                      ),
-                    ),
-                  ],
-                ),
+                    ],
+                  )
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
