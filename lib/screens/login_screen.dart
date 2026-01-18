@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../widgets/constants.dart';
 import '../widgets/custom_inkwell_button.dart';
+import '../widgets/custom_dialog.dart';
 
 
 class LoginScreen extends StatefulWidget {
@@ -94,8 +95,28 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       CustomInkwellButton(
                         onTap: () {
+                          if (usernameController.text.isEmpty || passwordController.text.isEmpty) {
+                            customDialog(
+                              context,
+                              title: 'Error Input',
+                              content: 'Please fill in all fields.',
+                            );
+                            return;
+                          }
+
+                          if (passwordController.text.length < 6) {
+                            customDialog(
+                              context,
+                              title: 'Error Password',
+                              content: 'Password must be at least 6 characters long.',
+                            );
+                            return;
+                          }
+
                           if (_formKey.currentState!.validate()) {
                             _formKey.currentState!.save();
+                            print("Login Successful");
+                            Navigator.pushNamed(context, '/home');
                           }
                         },
                         height: ScreenUtil().setHeight(40),
