@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../user_data.dart'; 
+
 import '../widgets/constants.dart';
 import '../widgets/custom_font.dart';
 import '../widgets/custom_inkwell_button.dart';
@@ -15,17 +17,16 @@ class RegisterScreen extends StatefulWidget {
 }
 
 class _RegisterScreenState extends State<RegisterScreen> {
-  // Controllers
+  
   final TextEditingController firstnameController = TextEditingController();
   final TextEditingController lastnameController = TextEditingController();
   final TextEditingController mobileController = TextEditingController(); 
   final TextEditingController usernameController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
-  // Removed Confirm Password Controller
 
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
-  // State para sa show/hide password
+  
   bool _isPasswordObscure = true;
 
   @override
@@ -144,8 +145,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   validator: (value) => null,
                 ),
 
-                // REMOVED CONFIRM PASSWORD FIELD HERE
-
                 SizedBox(height: ScreenUtil().setHeight(10)),
 
                 Text(
@@ -202,7 +201,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 
   void register() {
-    // 1. CHECK EMPTY FIELDS (Removed Confirm Password Check)
+    // 1. CHECK EMPTY FIELDS
     if (firstnameController.text.isEmpty ||
         lastnameController.text.isEmpty ||
         mobileController.text.isEmpty ||
@@ -222,7 +221,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       customDialog(
         context,
         title: "Error",
-        content: "The mobile number must be 11 digit",
+        content: "The mobile number must be 11 digits.",
       );
       return;
     }
@@ -240,14 +239,25 @@ class _RegisterScreenState extends State<RegisterScreen> {
       return;
     }
 
-    // PASADO LAHAT:
+    // 4. SAVE TO DATABASE & NAVIGATE
     if (_formKey.currentState!.validate()) {
       _formKey.currentState!.save();
       
+      // --- NEW LOGIC START ---
+      // Save data to UserData
+      UserData.users.add({
+        'username': usernameController.text,
+        'password': passwordController.text,
+      });
+
+      // Optional: Print to debug console
+      print("User Saved: ${usernameController.text}");
+      // --- NEW LOGIC END ---
+
       customDialog(
         context, 
         title: "Success", 
-        content: "Registration Successful!"
+        content: "Registration Successful! Please login."
       );
 
       // Delay then navigate back to login

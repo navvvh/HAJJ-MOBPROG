@@ -1,6 +1,10 @@
-import '../widgets/custom_textformfield.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+
+import '../user_data.dart';
+
+import '../widgets/custom_textformfield.dart';
 import '../widgets/constants.dart';
 import '../widgets/custom_inkwell_button.dart';
 import '../widgets/custom_dialog.dart';
@@ -57,7 +61,6 @@ class _LoginScreenState extends State<LoginScreen> {
                         controller: usernameController,
                         validator: (value) =>
                             value!.isEmpty ? 'Enter your username' : null,
-                        // 👇 FIX: Tinanggal natin yung reassignment error
                         onSaved: (value) {}, 
                         fontSize: ScreenUtil().setSp(15),
                         fontColor: FB_DARK_PRIMARY,
@@ -88,7 +91,6 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                         validator: (value) =>
                             value!.isEmpty ? 'Enter your password' : null,
-                        // 👇 FIX: Tinanggal natin yung reassignment error
                         onSaved: (value) {},
                         fontSize: ScreenUtil().setSp(15),
                         fontColor: FB_DARK_PRIMARY,
@@ -113,26 +115,34 @@ class _LoginScreenState extends State<LoginScreen> {
                             return;
                           }
 
-                          // 2. Manual Validation: Password Length (Optional)
-                          if (passwordController.text.length < 6) {
-                            customDialog(
-                              context,
-                              title: 'Error Password',
-                              content: 'Password must be at least 6 characters long.',
-                            );
-                            return;
+                          // 2. CHECK IF USER EXISTS IN DATABASE (UserData)
+                          bool userFound = false;
+
+                          for (var user in UserData.users) {
+                            if (user['username'] == usernameController.text && 
+                                user['password'] == passwordController.text) {
+                              userFound = true;
+                              break;
+                            }
                           }
 
-                          // 3. Form Validation & Navigation
-                          if (_formKey.currentState!.validate()) {
-                            _formKey.currentState!.save();
-                            
-                            // Dito na tayo lilipat sa Home Screen
-                            // Siguraduhin na may route na '/home' sa main.dart mo
-                            Navigator.pushReplacementNamed(
-                              context, 
-                              '/home',
-                              arguments: usernameController.text, // Pass the username
+                          if (userFound) {
+                            // User Exists! Proceed to validation and navigation
+                            if (_formKey.currentState!.validate()) {
+                              _formKey.currentState!.save();
+                              
+                              Navigator.pushReplacementNamed(
+                                context, 
+                                '/home',
+                                arguments: usernameController.text, 
+                              );
+                            }
+                          } else {
+                            // User NOT Found
+                            customDialog(
+                              context,
+                              title: 'Login Failed',
+                              content: 'Invalid username or password.\nPlease register first.',
                             );
                           }
                         },
