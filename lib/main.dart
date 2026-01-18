@@ -1,8 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '/screens/home_screen.dart' as home;
 
-void main() => runApp(const RoblesFacebook());
+// screens
+import 'screens/home_screen.dart';
+import 'screens/detail_screen.dart';
+import 'screens/login_screen.dart';
+import 'screens/register_screen.dart';
+
+void main() {
+  runApp(const RoblesFacebook());
+}
 
 class RoblesFacebook extends StatelessWidget {
   const RoblesFacebook({super.key});
@@ -17,13 +24,17 @@ class RoblesFacebook extends StatelessWidget {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           title: 'Facebook Replication',
-          initialRoute: '/home',
+          color: Colors.white,
+          initialRoute: '/login',
           routes: {
-            '/newsfeed': (context) => Scaffold(
-              appBar: AppBar(title: const Text('Newsfeed')),
-              body: const Center(child: Text('Newsfeed')),
+            '/home': (context) => const HomeScreen(),
+            '/detail': (context) => const DetailScreen(
+                  username: '',
+                  postContent: '',
+                  date: '',
             ),
-            '/home': (context) => const home.HomeScreen(),
+            '/login': (context) => const LoginScreen(),
+            '/register': (context) => const RegisterScreen(),
           },
         );
       },

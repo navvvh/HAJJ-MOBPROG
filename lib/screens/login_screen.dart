@@ -1,4 +1,4 @@
-import 'package:facebook_starter/widgets/custom_textformfield.dart';
+import '../widgets/custom_textformfield.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../widgets/constants.dart';
