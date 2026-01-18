@@ -1,10 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:facebook_starter/widgets/custom_textformfield.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../widgets/constants.dart';
 import '../widgets/custom_inkwell_button.dart';
-
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -20,29 +18,117 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       body: SingleChildScrollView(
         child: Container(
           height: ScreenUtil().screenHeight,
           width: ScreenUtil().screenWidth,
           child: Form(
-            key: _formkey,
+            key: _formKey,
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Container(
-                  width: ScreenUtil.screenWidth,
-                  height: ScreenUtil.screenHeight(40),
+                  width: ScreenUtil().screenWidth,
+                  height: ScreenUtil().setHeight(40),
                   color: FB_DARK_PRIMARY,
                 ),
-                Padding(padding: EdgeInsetsGeometry.symmetric)(
-                  horizontal: ScreenUtil().setWidth(25),
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: ScreenUtil().setWidth(25),
+                  ),
+                  child: Column(
+                    children: [
+                      Image.asset(
+                        'assets/images/NUCIT_Logo_Black.png',
+                        height: ScreenUtil().setHeight(200),
+                      ),
+                      SizedBox(
+                        height: ScreenUtil().setHeight(30),
+                      ),
+                      CustomTextFormField(
+                        height: ScreenUtil().setHeight(10),
+                        width: ScreenUtil().setWidth(10),
+                        controller: usernameController,
+                        validator: (value) =>
+                            value!.isEmpty ? 'Enter your username' : null,
+                        onSaved: (value) =>
+                            usernameController = value!,
+                        fontSize: ScreenUtil().setSp(15),
+                        fontColor: FB_DARK_PRIMARY,
+                        hintTextSize: ScreenUtil().setSp(15),
+                        hintText: 'Username',
+                      ),
+                      SizedBox(
+                        height: ScreenUtil().setHeight(10),
+                      ),
+                      CustomTextFormField(
+                        height: ScreenUtil().setHeight(10),
+                        width: ScreenUtil().setWidth(10),
+                        controller: passwordController,
+                        isObscure: true,
+                        validator: (value) =>
+                            value!.isEmpty ? 'Enter your password' : null,
+                        onSaved: (value) =>
+                            passwordController = value!,
+                        fontSize: ScreenUtil().setSp(15),
+                        fontColor: FB_DARK_PRIMARY,
+                        hintTextSize: ScreenUtil().setSp(15),
+                        hintText: 'Password',
+                      ),
+                      SizedBox(
+                        height: ScreenUtil().setHeight(50),
+                      ),
+                      CustomInkwellButton(
+                        onTap: () {
+                          if (_formKey.currentState!.validate()) {
+                            _formKey.currentState!.save();
+                          }
+                        },
+                        height: ScreenUtil().setHeight(40),
+                        width: ScreenUtil().screenWidth,
+                        buttonName: 'Login',
+                        fontSize: ScreenUtil().setSp(15),
+                      ),
+                    ],
+                  ),
                 ),
-                child: Column(
+                Container(
+                  width: ScreenUtil().screenWidth,
+                  height: ScreenUtil().setHeight(40),
+                  color: FB_DARK_PRIMARY,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        'You do not have an account? ',
+                        style: TextStyle(
+                          color: Colors.grey.shade200,
+                          fontSize: ScreenUtil().setSp(15),
+                        ),
+                      ),
+                      GestureDetector(
+                        onTap: () => Navigator.pushNamed(
+                          context,
+                          '/register',
+                        ),
+                        child: Text(
+                          'Register here',
+                          style: TextStyle(
+                            color: FB_LIGHT_PRIMARY,
+                            fontSize: ScreenUtil().setSp(15),
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ],
+            ),
           ),
-        )
-      )
+        ),
+      ),
     );
   }
 }
