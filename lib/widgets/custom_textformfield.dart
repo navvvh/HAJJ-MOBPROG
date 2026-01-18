@@ -22,6 +22,7 @@ class CustomTextFormField extends StatelessWidget {
     required this.width,
     this.keyboardType = TextInputType.text,
     this.maxLength = 200,
+    this.suffixIcon, // suffixIcon parameter
   });
 
   final validator;
@@ -34,6 +35,7 @@ class CustomTextFormField extends StatelessWidget {
   final hintTextSize;
   final hintText;
   final fillColor;
+  final Widget? suffixIcon; // suffixIcon property
   TextInputType keyboardType;
   int maxLength;
 
@@ -56,6 +58,7 @@ class CustomTextFormField extends StatelessWidget {
         contentPadding:
             EdgeInsets.fromLTRB(width, height, width, height),
         focusColor: Colors.black12,
+        suffixIcon: suffixIcon, // use the suffixIcon property here
         enabledBorder: const OutlineInputBorder(
           borderSide: BorderSide(
             color: FB_DARK_PRIMARY,

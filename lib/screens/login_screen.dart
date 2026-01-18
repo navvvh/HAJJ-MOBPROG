@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../widgets/constants.dart';
 import '../widgets/custom_inkwell_button.dart';
 
+
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -15,6 +16,9 @@ class _LoginScreenState extends State<LoginScreen> {
   TextEditingController usernameController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
+
+
+  bool _isObscure = true; 
 
   @override
   Widget build(BuildContext context) {
@@ -52,8 +56,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         controller: usernameController,
                         validator: (value) =>
                             value!.isEmpty ? 'Enter your username' : null,
-                        onSaved: (value) =>
-                            usernameController = value!,
+                        onSaved: (value) => usernameController = value!,
                         fontSize: ScreenUtil().setSp(15),
                         fontColor: FB_DARK_PRIMARY,
                         hintTextSize: ScreenUtil().setSp(15),
@@ -66,11 +69,21 @@ class _LoginScreenState extends State<LoginScreen> {
                         height: ScreenUtil().setHeight(10),
                         width: ScreenUtil().setWidth(10),
                         controller: passwordController,
-                        isObscure: true,
+                        isObscure: _isObscure, // Uses the variable
+                        suffixIcon: IconButton(
+                          icon: Icon(
+                            _isObscure ? Icons.visibility_off : Icons.visibility,
+                            color: FB_DARK_PRIMARY,
+                          ),
+                          onPressed: () {
+                            setState(() {
+                              _isObscure = !_isObscure;
+                            });
+                          },
+                        ),
                         validator: (value) =>
                             value!.isEmpty ? 'Enter your password' : null,
-                        onSaved: (value) =>
-                            passwordController = value!,
+                        onSaved: (value) => passwordController = value!,
                         fontSize: ScreenUtil().setSp(15),
                         fontColor: FB_DARK_PRIMARY,
                         hintTextSize: ScreenUtil().setSp(15),
