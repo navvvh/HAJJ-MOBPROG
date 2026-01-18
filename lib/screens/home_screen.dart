@@ -6,9 +6,6 @@ import '../screens/newsfeed_screen.dart';
 import '../screens/notification_screen.dart'; 
 import '../widgets/custom_font.dart';
 
-
-
-
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -18,36 +15,45 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0; 
-  
-  final List<Widget> _screens = const <Widget>[
-    NewsFeedScreen(), 
-    NotificationScreen(), // nag add ako ng notif page
-    const ProfileScreen(),
+  String _currentUser = ''; 
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final args = ModalRoute.of(context)?.settings.arguments;
+    if (args != null && args is String) {
+      _currentUser = args;
+    }
+  }
+
+  List<Widget> get _screens => [
+    const NewsFeedScreen(), 
+    const NotificationScreen(), 
+    ProfileScreen(username: _currentUser), 
   ];
 
   final PageController _pageController = PageController(); 
 
-  
-  String getAppBarTitle() { //enhancement 2?
+  String getAppBarTitle() { 
     switch (_selectedIndex) {
       case 0:
-        return 'Hajjima'; // enchancement 4
+        return 'Hajjima'; 
       case 1:
         return 'Notifications'; 
       case 2:
-        return 'Vhan Hajj Macaraig'; 
+        return _currentUser.isNotEmpty ? _currentUser : 'Profile'; 
       default:
         return 'Hajjima'; 
     }
   }
 
-  Color getTitleColor() { //color nung appbar title, home and notif
+  Color getTitleColor() { 
     return _selectedIndex == 0 || _selectedIndex == 1 ? FB_PRIMARY : Colors.black; 
   }
 
   void _onTappedBar(int value) {
     setState(() {
-      _selectedIndex = value; //color change sa appbar title
+      _selectedIndex = value; 
     });
     _pageController.jumpToPage(value); 
   }
@@ -60,7 +66,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold( // ginamit ko ung scaffold para sa appbar at bottomnavbar
+    return Scaffold( 
       appBar: AppBar(
         shadowColor: FB_TEXT_COLOR_PRIMARY, 
         elevation: 2,
@@ -73,10 +79,10 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: PageView(
         controller: _pageController,
-        children: _screens, // nsf & notif
+        children: _screens, 
         onPageChanged: (page) {
           setState(() {
-            _selectedIndex = page; // para mag change din ung icon pag nag swipe
+            _selectedIndex = page; 
           });
         },
       ),
@@ -93,7 +99,7 @@ class _HomeScreenState extends State<HomeScreen> {
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
         selectedItemColor: FB_PRIMARY, 
-        currentIndex: _selectedIndex, // para malaman kung anong icon ang naka select
+        currentIndex: _selectedIndex, 
       ),
     );
   }

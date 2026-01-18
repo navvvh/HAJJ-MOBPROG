@@ -5,7 +5,6 @@ import '../widgets/constants.dart';
 import '../widgets/custom_inkwell_button.dart';
 import '../widgets/custom_dialog.dart';
 
-
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -17,7 +16,6 @@ class _LoginScreenState extends State<LoginScreen> {
   TextEditingController usernameController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
-
 
   bool _isObscure = true; 
 
@@ -51,26 +49,32 @@ class _LoginScreenState extends State<LoginScreen> {
                       SizedBox(
                         height: ScreenUtil().setHeight(30),
                       ),
+                      
+                      // USERNAME FIELD
                       CustomTextFormField(
                         height: ScreenUtil().setHeight(10),
                         width: ScreenUtil().setWidth(10),
                         controller: usernameController,
                         validator: (value) =>
                             value!.isEmpty ? 'Enter your username' : null,
-                        onSaved: (value) => usernameController = value!,
+                        // 👇 FIX: Tinanggal natin yung reassignment error
+                        onSaved: (value) {}, 
                         fontSize: ScreenUtil().setSp(15),
                         fontColor: FB_DARK_PRIMARY,
                         hintTextSize: ScreenUtil().setSp(15),
                         hintText: 'Username',
                       ),
+                      
                       SizedBox(
                         height: ScreenUtil().setHeight(10),
                       ),
+
+                      // PASSWORD FIELD
                       CustomTextFormField(
                         height: ScreenUtil().setHeight(10),
                         width: ScreenUtil().setWidth(10),
                         controller: passwordController,
-                        isObscure: _isObscure, // Uses the variable
+                        isObscure: _isObscure, 
                         suffixIcon: IconButton(
                           icon: Icon(
                             _isObscure ? Icons.visibility_off : Icons.visibility,
@@ -84,17 +88,22 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                         validator: (value) =>
                             value!.isEmpty ? 'Enter your password' : null,
-                        onSaved: (value) => passwordController = value!,
+                        // 👇 FIX: Tinanggal natin yung reassignment error
+                        onSaved: (value) {},
                         fontSize: ScreenUtil().setSp(15),
                         fontColor: FB_DARK_PRIMARY,
                         hintTextSize: ScreenUtil().setSp(15),
                         hintText: 'Password',
                       ),
+
                       SizedBox(
                         height: ScreenUtil().setHeight(50),
                       ),
+
+                      // LOGIN BUTTON
                       CustomInkwellButton(
                         onTap: () {
+                          // 1. Manual Validation: Check kung empty
                           if (usernameController.text.isEmpty || passwordController.text.isEmpty) {
                             customDialog(
                               context,
@@ -104,6 +113,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             return;
                           }
 
+                          // 2. Manual Validation: Password Length (Optional)
                           if (passwordController.text.length < 6) {
                             customDialog(
                               context,
@@ -113,10 +123,17 @@ class _LoginScreenState extends State<LoginScreen> {
                             return;
                           }
 
+                          // 3. Form Validation & Navigation
                           if (_formKey.currentState!.validate()) {
                             _formKey.currentState!.save();
-                            print("Login Successful");
-                            Navigator.pushNamed(context, '/home');
+                            
+                            // Dito na tayo lilipat sa Home Screen
+                            // Siguraduhin na may route na '/home' sa main.dart mo
+                            Navigator.pushReplacementNamed(
+                              context, 
+                              '/home',
+                              arguments: usernameController.text, // Pass the username
+                            );
                           }
                         },
                         height: ScreenUtil().setHeight(40),

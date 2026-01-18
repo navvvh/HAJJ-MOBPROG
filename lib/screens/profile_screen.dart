@@ -6,23 +6,22 @@ import '../widgets/post_card.dart';
 import '../widgets/constants.dart';
 
 class ProfileScreen extends StatefulWidget {
-  const ProfileScreen({super.key});
+  final String? username;
+
+  const ProfileScreen({super.key, this.username});
 
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-  // Enhancement logic for stats
   int followers = 350;
   int following = 400;
 
-  // Profile data
-  final String profileName = 'Vhan Hajj A. Macaraig';
+  final String defaultName = 'Vhan Hajj A. Macaraig';
   final String location = 'Bualakan, Bulacan Philippines';
   final String bio = 'Parasayu ang laban na 2';
 
-  // Inayos ang data structure para mag-match sa PostCard constructor
   final List<Map<String, dynamic>> profilePosts = const [
     {
       'userName': 'Vhan Hajj A. Macaraig',
@@ -115,7 +114,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           CustomFont(
-            text: profileName,
+            text: widget.username ?? defaultName,
             fontWeight: FontWeight.bold,
             fontSize: ScreenUtil().setSp(22), 
             color: Colors.black,
@@ -257,7 +256,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ),
     );
   }
-
   
   Widget _buildPostsTab() {
     return ListView.builder(

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-// screens
+
 import 'screens/home_screen.dart';
 import 'screens/detail_screen.dart';
 import 'screens/login_screen.dart';

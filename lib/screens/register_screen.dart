@@ -5,6 +5,7 @@ import '../widgets/constants.dart';
 import '../widgets/custom_font.dart';
 import '../widgets/custom_inkwell_button.dart';
 import '../widgets/custom_textformfield.dart';
+import '../widgets/custom_dialog.dart'; 
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -14,14 +15,18 @@ class RegisterScreen extends StatefulWidget {
 }
 
 class _RegisterScreenState extends State<RegisterScreen> {
+  // Controllers
   final TextEditingController firstnameController = TextEditingController();
   final TextEditingController lastnameController = TextEditingController();
+  final TextEditingController mobileController = TextEditingController(); 
   final TextEditingController usernameController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
-  final TextEditingController confirmpasswordController =
-      TextEditingController();
+  // Removed Confirm Password Controller
 
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+
+  // State para sa show/hide password
+  bool _isPasswordObscure = true;
 
   @override
   Widget build(BuildContext context) {
@@ -51,8 +56,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                 SizedBox(height: ScreenUtil().setHeight(20)),
 
+                // FIRST NAME
                 CustomTextFormField(
-                  hintText: 'Firstname',
+                  hintText: 'First name',
                   controller: firstnameController,
                   height: ScreenUtil().setHeight(10),
                   width: ScreenUtil().setWidth(10),
@@ -60,14 +66,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   fontColor: Colors.black,
                   hintTextSize: ScreenUtil().setSp(15),
                   onSaved: (value) {},
-                  validator: (value) =>
-                      value == null || value.isEmpty ? 'Required field' : null,
+                  validator: (value) => null, 
                 ),
 
                 SizedBox(height: ScreenUtil().setHeight(10)),
 
+                // LAST NAME
                 CustomTextFormField(
-                  hintText: 'Lastname',
+                  hintText: 'Last name',
                   controller: lastnameController,
                   height: ScreenUtil().setHeight(10),
                   width: ScreenUtil().setWidth(10),
@@ -75,12 +81,29 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   fontColor: Colors.black,
                   hintTextSize: ScreenUtil().setSp(15),
                   onSaved: (value) {},
-                  validator: (value) =>
-                      value == null || value.isEmpty ? 'Required field' : null,
+                  validator: (value) => null,
                 ),
 
                 SizedBox(height: ScreenUtil().setHeight(10)),
 
+                // MOBILE NUMBER 
+                CustomTextFormField(
+                  hintText: 'Mobile Num',
+                  controller: mobileController,
+                  keyboardType: TextInputType.number, 
+                  maxLength: 11,
+                  height: ScreenUtil().setHeight(10),
+                  width: ScreenUtil().setWidth(10),
+                  fontSize: ScreenUtil().setSp(15),
+                  fontColor: Colors.black,
+                  hintTextSize: ScreenUtil().setSp(15),
+                  onSaved: (value) {},
+                  validator: (value) => null,
+                ),
+
+                SizedBox(height: ScreenUtil().setHeight(10)),
+
+                // USERNAME
                 CustomTextFormField(
                   hintText: 'Username',
                   controller: usernameController,
@@ -90,60 +113,43 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   fontColor: Colors.black,
                   hintTextSize: ScreenUtil().setSp(15),
                   onSaved: (value) {},
-                  validator: (value) =>
-                      value == null || value.isEmpty ? 'Required field' : null,
+                  validator: (value) => null,
                 ),
 
                 SizedBox(height: ScreenUtil().setHeight(10)),
 
+                // PASSWORD
                 CustomTextFormField(
                   hintText: 'Password',
                   controller: passwordController,
-                  isObscure: true,
+                  isObscure: _isPasswordObscure,
+                  // Eye Icon Logic
+                  suffixIcon: IconButton(
+                    icon: Icon(
+                      _isPasswordObscure ? Icons.visibility_off : Icons.visibility,
+                      color: Colors.grey,
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        _isPasswordObscure = !_isPasswordObscure;
+                      });
+                    },
+                  ),
                   height: ScreenUtil().setHeight(10),
                   width: ScreenUtil().setWidth(10),
                   fontSize: ScreenUtil().setSp(15),
                   fontColor: Colors.black,
                   hintTextSize: ScreenUtil().setSp(15),
                   onSaved: (value) {},
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Required field';
-                    }
-                    if (value.length < 6) {
-                      return 'Password too short';
-                    }
-                    return null;
-                  },
+                  validator: (value) => null,
                 ),
 
-                SizedBox(height: ScreenUtil().setHeight(10)),
-
-                CustomTextFormField(
-                  hintText: 'Confirm Password',
-                  controller: confirmpasswordController,
-                  isObscure: true,
-                  height: ScreenUtil().setHeight(10),
-                  width: ScreenUtil().setWidth(10),
-                  fontSize: ScreenUtil().setSp(15),
-                  fontColor: Colors.black,
-                  hintTextSize: ScreenUtil().setSp(15),
-                  onSaved: (value) {},
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Required field';
-                    }
-                    if (value != passwordController.text) {
-                      return 'Passwords do not match';
-                    }
-                    return null;
-                  },
-                ),
+                // REMOVED CONFIRM PASSWORD FIELD HERE
 
                 SizedBox(height: ScreenUtil().setHeight(10)),
 
                 Text(
-                  'Password should contain uppercase, lowercase, numbers, and special characters.',
+                  'Password should be 8 characters, a mixture of letter and numbers consisting of at least one special character with Uppercase and Lowercase letters.',
                   style: TextStyle(
                     color: Colors.black45,
                     fontSize: ScreenUtil().setSp(12),
@@ -180,7 +186,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 SizedBox(height: ScreenUtil().setHeight(20)),
 
                 CustomInkwellButton(
-                  onTap: register,
+                  onTap: register, 
                   height: ScreenUtil().setHeight(45),
                   width: ScreenUtil().screenWidth,
                   fontSize: ScreenUtil().setSp(15),
@@ -196,9 +202,59 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 
   void register() {
+    // 1. CHECK EMPTY FIELDS (Removed Confirm Password Check)
+    if (firstnameController.text.isEmpty ||
+        lastnameController.text.isEmpty ||
+        mobileController.text.isEmpty ||
+        usernameController.text.isEmpty ||
+        passwordController.text.isEmpty) {
+      
+      customDialog(
+        context,
+        title: "Error",
+        content: "All fields are required to continue.",
+      );
+      return;
+    }
+
+    // 2. CHECK MOBILE NUMBER
+    if (mobileController.text.length != 11) {
+      customDialog(
+        context,
+        title: "Error",
+        content: "The mobile number must be 11 digit",
+      );
+      return;
+    }
+
+    // 3. CHECK PASSWORD COMPLEXITY
+    String pattern = r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#\$&*~]).{8,}$';
+    RegExp regex = RegExp(pattern);
+
+    if (!regex.hasMatch(passwordController.text)) {
+      customDialog(
+        context,
+        title: "Error",
+        content: "Password should be 8 characters, a mixture of letter and numbers consisting of at least one special character with Uppercase and Lowercase letters.",
+      );
+      return;
+    }
+
+    // PASADO LAHAT:
     if (_formKey.currentState!.validate()) {
       _formKey.currentState!.save();
-      // TODO: registration logic
+      
+      customDialog(
+        context, 
+        title: "Success", 
+        content: "Registration Successful!"
+      );
+
+      // Delay then navigate back to login
+      Future.delayed(const Duration(seconds: 2), () {
+        Navigator.pop(context); // Closes the dialog
+        Navigator.popAndPushNamed(context, '/login'); // Goes to Login
+      });
     }
   }
 }
