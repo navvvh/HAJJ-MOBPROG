@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../user_data.dart'; 
-
 import '../widgets/constants.dart';
 import '../widgets/custom_font.dart';
 import '../widgets/custom_inkwell_button.dart';
@@ -17,17 +16,17 @@ class RegisterScreen extends StatefulWidget {
 }
 
 class _RegisterScreenState extends State<RegisterScreen> {
-  
   final TextEditingController firstnameController = TextEditingController();
   final TextEditingController lastnameController = TextEditingController();
   final TextEditingController mobileController = TextEditingController(); 
   final TextEditingController usernameController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
+  final TextEditingController confirmPasswordController = TextEditingController();
 
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
-  
   bool _isPasswordObscure = true;
+  bool _isConfirmPasswordObscure = true;
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +56,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                 SizedBox(height: ScreenUtil().setHeight(20)),
 
-                // FIRST NAME
                 CustomTextFormField(
                   hintText: 'First name',
                   controller: firstnameController,
@@ -72,7 +70,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                 SizedBox(height: ScreenUtil().setHeight(10)),
 
-                // LAST NAME
                 CustomTextFormField(
                   hintText: 'Last name',
                   controller: lastnameController,
@@ -87,7 +84,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                 SizedBox(height: ScreenUtil().setHeight(10)),
 
-                // MOBILE NUMBER 
                 CustomTextFormField(
                   hintText: 'Mobile Num',
                   controller: mobileController,
@@ -104,7 +100,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                 SizedBox(height: ScreenUtil().setHeight(10)),
 
-                // USERNAME
                 CustomTextFormField(
                   hintText: 'Username',
                   controller: usernameController,
@@ -119,12 +114,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                 SizedBox(height: ScreenUtil().setHeight(10)),
 
-                // PASSWORD
                 CustomTextFormField(
                   hintText: 'Password',
                   controller: passwordController,
                   isObscure: _isPasswordObscure,
-                  // Eye Icon Logic
                   suffixIcon: IconButton(
                     icon: Icon(
                       _isPasswordObscure ? Icons.visibility_off : Icons.visibility,
@@ -133,6 +126,32 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     onPressed: () {
                       setState(() {
                         _isPasswordObscure = !_isPasswordObscure;
+                      });
+                    },
+                  ),
+                  height: ScreenUtil().setHeight(10),
+                  width: ScreenUtil().setWidth(10),
+                  fontSize: ScreenUtil().setSp(15),
+                  fontColor: Colors.black,
+                  hintTextSize: ScreenUtil().setSp(15),
+                  onSaved: (value) {},
+                  validator: (value) => null,
+                ),
+
+                SizedBox(height: ScreenUtil().setHeight(10)),
+
+                CustomTextFormField(
+                  hintText: 'Confirm Password',
+                  controller: confirmPasswordController,
+                  isObscure: _isConfirmPasswordObscure,
+                  suffixIcon: IconButton(
+                    icon: Icon(
+                      _isConfirmPasswordObscure ? Icons.visibility_off : Icons.visibility,
+                      color: Colors.grey,
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        _isConfirmPasswordObscure = !_isConfirmPasswordObscure;
                       });
                     },
                   ),
@@ -201,12 +220,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 
   void register() {
-    // 1. CHECK EMPTY FIELDS
     if (firstnameController.text.isEmpty ||
         lastnameController.text.isEmpty ||
         mobileController.text.isEmpty ||
         usernameController.text.isEmpty ||
-        passwordController.text.isEmpty) {
+        passwordController.text.isEmpty ||
+        confirmPasswordController.text.isEmpty) {
       
       customDialog(
         context,
@@ -216,7 +235,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
       return;
     }
 
-    // 2. CHECK MOBILE NUMBER
+    if (passwordController.text != confirmPasswordController.text) {
+      customDialog(
+        context,
+        title: "Error",
+        content: "Passwords do not match.",
+      );
+      return;
+    }
+
     if (mobileController.text.length != 11) {
       customDialog(
         context,
@@ -226,7 +253,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
       return;
     }
 
-    // 3. CHECK PASSWORD COMPLEXITY
     String pattern = r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#\$&*~]).{8,}$';
     RegExp regex = RegExp(pattern);
 
@@ -239,20 +265,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
       return;
     }
 
-    // 4. SAVE TO DATABASE & NAVIGATE
     if (_formKey.currentState!.validate()) {
       _formKey.currentState!.save();
       
-      // --- NEW LOGIC START ---
-      // Save data to UserData
       UserData.users.add({
         'username': usernameController.text,
         'password': passwordController.text,
       });
-
-      // Optional: Print to debug console
-      print("User Saved: ${usernameController.text}");
-      // --- NEW LOGIC END ---
 
       customDialog(
         context, 
@@ -260,10 +279,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
         content: "Registration Successful! Please login."
       );
 
-      // Delay then navigate back to login
       Future.delayed(const Duration(seconds: 2), () {
-        Navigator.pop(context); // Closes the dialog
-        Navigator.popAndPushNamed(context, '/login'); // Goes to Login
+        if (mounted) {
+          Navigator.pop(context);
+          Navigator.popAndPushNamed(context, '/login');
+        }
       });
     }
   }
