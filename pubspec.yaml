@@ -8,6 +8,8 @@ environment:
   sdk: ^3.9.2
 
 dependencies:
+  cached_network_image: ^3.4.1
+  carousel_slider: ^5.1.1
   flutter:
     sdk: flutter
   flutter_screenutil: ^5.9.3

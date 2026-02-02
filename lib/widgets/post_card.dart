@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:cached_network_image/cached_network_image.dart'; // Import ito
 import '../screens/detail_screen.dart';
-
 import 'custom_font.dart';
 
 class PostCard extends StatelessWidget {
@@ -12,7 +12,7 @@ class PostCard extends StatelessWidget {
   final String imageUrl;
   final String profileImageUrl;
 
-  const PostCard({
+  const PostCard(required String userName, {
     super.key,
     required this.userName,
     required this.postContent,
@@ -53,8 +53,20 @@ class PostCard extends StatelessWidget {
                 children: [
                   CircleAvatar(
                     radius: ScreenUtil().setSp(20),
-                    backgroundImage: profileImageUrl.isNotEmpty ? NetworkImage(profileImageUrl) : null,
-                    child: profileImageUrl.isEmpty ? const Icon(Icons.person) : null,
+                    backgroundColor: Colors.grey[200],
+                    child: profileImageUrl.isNotEmpty 
+                      ? ClipRRect(
+                          borderRadius: BorderRadius.circular(ScreenUtil().setSp(20)),
+                          child: CachedNetworkImage(
+                            imageUrl: profileImageUrl,
+                            fit: BoxFit.cover,
+                            width: ScreenUtil().setSp(40),
+                            height: ScreenUtil().setSp(40),
+                            placeholder: (context, url) => const CircularProgressIndicator(strokeWidth: 2),
+                            errorWidget: (context, url, error) => const Icon(Icons.person),
+                          ),
+                        )
+                      : const Icon(Icons.person),
                   ),
                   SizedBox(width: ScreenUtil().setWidth(10)),
                   Column(
@@ -74,11 +86,20 @@ class PostCard extends StatelessWidget {
                 child: CustomFont(text: postContent, fontSize: ScreenUtil().setSp(14), color: Colors.black),
               ),
           
+              // Post Image na naka-cached
               if (imageUrl.isNotEmpty)
                 Container(
                   constraints: BoxConstraints(maxHeight: ScreenUtil().setHeight(300)),
                   width: double.infinity,
-                  child: Image.network(imageUrl, fit: BoxFit.cover),
+                  child: CachedNetworkImage(
+                    imageUrl: imageUrl,
+                    fit: BoxFit.cover,
+                    placeholder: (context, url) => Container(
+                      color: Colors.grey[100],
+                      child: const Center(child: CircularProgressIndicator()),
+                    ),
+                    errorWidget: (context, url, error) => const Icon(Icons.error),
+                  ),
                 ),
               const Divider(),
               

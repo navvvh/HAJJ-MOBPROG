@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-
-import '../user_data.dart';
-
 import '../widgets/custom_textformfield.dart';
 import '../widgets/constants.dart';
 import '../widgets/custom_inkwell_button.dart';
@@ -21,13 +18,13 @@ class _LoginScreenState extends State<LoginScreen> {
   TextEditingController passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
 
-  bool _isObscure = true; 
+  bool _isObscure = true;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SingleChildScrollView(
-        child: Container(
+        child: SizedBox(
           height: ScreenUtil().screenHeight,
           width: ScreenUtil().screenWidth,
           child: Form(
@@ -35,11 +32,14 @@ class _LoginScreenState extends State<LoginScreen> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
+                // TOP BAR
                 Container(
                   width: ScreenUtil().screenWidth,
                   height: ScreenUtil().setHeight(40),
                   color: FB_DARK_PRIMARY,
                 ),
+
+                // BODY
                 Padding(
                   padding: EdgeInsets.symmetric(
                     horizontal: ScreenUtil().setWidth(25),
@@ -50,37 +50,36 @@ class _LoginScreenState extends State<LoginScreen> {
                         'assets/images/NUCCITLogo_Black.png',
                         height: ScreenUtil().setHeight(200),
                       ),
-                      SizedBox(
-                        height: ScreenUtil().setHeight(30),
-                      ),
-                      
-                      // USERNAME FIELD
+
+                      SizedBox(height: ScreenUtil().setHeight(30)),
+
+                      // USERNAME
                       CustomTextFormField(
                         height: ScreenUtil().setHeight(10),
                         width: ScreenUtil().setWidth(10),
                         controller: usernameController,
                         validator: (value) =>
                             value!.isEmpty ? 'Enter your username' : null,
-                        onSaved: (value) {}, 
+                        onSaved: (value) {},
                         fontSize: ScreenUtil().setSp(15),
                         fontColor: FB_DARK_PRIMARY,
                         hintTextSize: ScreenUtil().setSp(15),
                         hintText: 'Username',
                       ),
-                      
-                      SizedBox(
-                        height: ScreenUtil().setHeight(10),
-                      ),
 
-                      // PASSWORD FIELD
+                      SizedBox(height: ScreenUtil().setHeight(10)),
+
+                      // PASSWORD
                       CustomTextFormField(
                         height: ScreenUtil().setHeight(10),
                         width: ScreenUtil().setWidth(10),
                         controller: passwordController,
-                        isObscure: _isObscure, 
+                        isObscure: _isObscure,
                         suffixIcon: IconButton(
                           icon: Icon(
-                            _isObscure ? Icons.visibility_off : Icons.visibility,
+                            _isObscure
+                                ? Icons.visibility_off
+                                : Icons.visibility,
                             color: FB_DARK_PRIMARY,
                           ),
                           onPressed: () {
@@ -98,51 +97,25 @@ class _LoginScreenState extends State<LoginScreen> {
                         hintText: 'Password',
                       ),
 
-                      SizedBox(
-                        height: ScreenUtil().setHeight(50),
-                      ),
+                      SizedBox(height: ScreenUtil().setHeight(50)),
 
                       // LOGIN BUTTON
                       CustomInkwellButton(
                         onTap: () {
-                          // 1. Manual Validation: Check kung empty
-                          if (usernameController.text.isEmpty || passwordController.text.isEmpty) {
-                            customDialog(
+                          // SIMPLE VALIDATION LANG
+                          if (_formKey.currentState!.validate()) {
+                            _formKey.currentState!.save();
+
+                            Navigator.pushReplacementNamed(
                               context,
-                              title: 'Error Input',
-                              content: 'Please fill in all fields.',
+                              '/home',
+                              arguments: usernameController.text,
                             );
-                            return;
-                          }
-
-                          // 2. CHECK IF USER EXISTS IN DATABASE (UserData)
-                          bool userFound = false;
-
-                          for (var user in UserData.users) {
-                            if (user['username'] == usernameController.text && 
-                                user['password'] == passwordController.text) {
-                              userFound = true;
-                              break;
-                            }
-                          }
-
-                          if (userFound) {
-                            // User Exists! Proceed to validation and navigation
-                            if (_formKey.currentState!.validate()) {
-                              _formKey.currentState!.save();
-                              
-                              Navigator.pushReplacementNamed(
-                                context, 
-                                '/home',
-                                arguments: usernameController.text, 
-                              );
-                            }
                           } else {
-                            // User NOT Found
                             customDialog(
                               context,
-                              title: 'Login Failed',
-                              content: 'Invalid username or password.\nPlease register first.',
+                              title: 'Error',
+                              content: 'Please fill in all fields.',
                             );
                           }
                         },
@@ -154,6 +127,8 @@ class _LoginScreenState extends State<LoginScreen> {
                     ],
                   ),
                 ),
+
+                // BOTTOM BAR
                 Container(
                   width: ScreenUtil().screenWidth,
                   height: ScreenUtil().setHeight(40),
@@ -169,10 +144,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
                       GestureDetector(
-                        onTap: () => Navigator.pushNamed(
-                          context,
-                          '/register',
-                        ),
+                        onTap: () =>
+                            Navigator.pushNamed(context, '/register'),
                         child: Text(
                           'Register here',
                           style: TextStyle(

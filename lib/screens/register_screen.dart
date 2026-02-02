@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../user_data.dart'; 
 import '../widgets/constants.dart';
 import '../widgets/custom_font.dart';
 import '../widgets/custom_inkwell_button.dart';
@@ -267,11 +266,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
     if (_formKey.currentState!.validate()) {
       _formKey.currentState!.save();
-      
-      UserData.users.add({
-        'username': usernameController.text,
-        'password': passwordController.text,
-      });
 
       customDialog(
         context, 
