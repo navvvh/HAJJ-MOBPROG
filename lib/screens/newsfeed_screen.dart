@@ -26,9 +26,9 @@ class NewsFeedScreen extends StatelessWidget {
         CarouselSlider(
           options: CarouselOptions(
             enableInfiniteScroll: false,
-            height: 480.h, // DITO MO PAPALITAN (Dati ay 320.h)
+            height: 480.h, 
             viewportFraction:
-                0.9, // Ginawa nating 0.9 para may gap nang konti sa gilid
+                0.9, 
             padEnds: false,
           ),
           items: carouselItems(),
@@ -46,13 +46,13 @@ class NewsFeedScreen extends StatelessWidget {
           numOfLikes: 200,
         ),
         _buildAdLabel(),
-        // Hanapin ang part na ito sa NewsFeedScreen at palitan ang height
+        
         CarouselSlider(
           options: CarouselOptions(
             enableInfiniteScroll: false,
-            height: 480.h, // DITO MO PAPALITAN (Dati ay 320.h)
+            height: 480.h,
             viewportFraction:
-                0.9, // Ginawa nating 0.9 para may gap nang konti sa gilid
+                0.9, 
             padEnds: false,
           ),
           items: carouselItems(),
@@ -68,13 +68,13 @@ class NewsFeedScreen extends StatelessWidget {
           numOfLikes: 300,
         ),
         _buildAdLabel(),
-        // Hanapin ang part na ito sa NewsFeedScreen at palitan ang height
+        
         CarouselSlider(
           options: CarouselOptions(
             enableInfiniteScroll: false,
-            height: 480.h, // DITO MO PAPALITAN (Dati ay 320.h)
+            height: 480.h, 
             viewportFraction:
-                0.9, // Ginawa nating 0.9 para may gap nang konti sa gilid
+                0.9, 
             padEnds: false,
           ),
           items: carouselItems(),
@@ -89,13 +89,13 @@ class NewsFeedScreen extends StatelessWidget {
               'https://i.redd.it/malupiton-hahaha-v0-wmgp2872lfpd1.jpg?width=720&format=pjpg&auto=webp&s=8e49da6db41187895a71d8e7db3d60dc6ec92c51',
         ),
         _buildAdLabel(),
-        // Hanapin ang part na ito sa NewsFeedScreen at palitan ang height
+        
         CarouselSlider(
           options: CarouselOptions(
             enableInfiniteScroll: false,
-            height: 480.h, // DITO MO PAPALITAN (Dati ay 320.h)
+            height: 480.h, 
             viewportFraction:
-                0.9, // Ginawa nating 0.9 para may gap nang konti sa gilid
+                0.9, 
             padEnds: false,
           ),
           items: carouselItems(),
@@ -110,13 +110,13 @@ class NewsFeedScreen extends StatelessWidget {
               'https://nutriasia.com/wp-content/uploads/2023/05/NAI-MANGTOMAS-P2.png',
         ),
         _buildAdLabel(),
-        // Hanapin ang part na ito sa NewsFeedScreen at palitan ang height
+        
         CarouselSlider(
           options: CarouselOptions(
             enableInfiniteScroll: false,
-            height: 480.h, // DITO MO PAPALITAN (Dati ay 320.h)
+            height: 480.h, 
             viewportFraction:
-                0.9, // Ginawa nating 0.9 para may gap nang konti sa gilid
+                0.9, 
             padEnds: false,
           ),
           items: carouselItems(),
@@ -172,7 +172,7 @@ List<Widget> carouselItems() {
     const PostCard(
       userName: 'Hermes',
       postContent:
-          'Step into the men’s winter 2026 collection, that combines technical fabrics with the most classic forms.',
+          'Step into the men’s winter 2026 collection, that combines technical fabrics with the most classic forms. A wardrobe for all occasions, from city to mountain. and everywhere in between there’s Hermes.',
       date: 'Sponsored',
       imageUrl:
           'https://scontent.fmnl17-4.fna.fbcdn.net/v/t39.30808-6/621650056_1311705671004264_8922272910231791507_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeHWOAoMVm3uEeVKszfu5bIU_SUDhqUil5L9JQOGpSKXkjLQCDfoVofqeWaiH5b5ENEgEm8jZReOLBK17RxW96_C&_nc_ohc=PZkzkkhyH4cQ7kNvwH5Ko70&_nc_oc=Adm67NUsGpwlCZ-J6sLP_7UGs_bI3Z9Dat-ar7EhvPc1RMV__9vf0eixwn6Te7qeOwg&_nc_zt=23&_nc_ht=scontent.fmnl17-4.fna&_nc_gid=1MX3O2KdlXINbIKZXTDP8A&oh=00_AfvkY3gqkY2TidX8D-H0gs1Ff5wKHB3jIdB2gz_-dhgQFg&oe=6986708E',
@@ -182,7 +182,7 @@ List<Widget> carouselItems() {
     const PostCard(
       userName: 'Richard Mille',
       postContent:
-          'RM 33-02 Automatic, a modern reinterpretation of the classic round watch. a fusion of technical innovation and timeless design. Its skeletonized movement is visible from both sides, showcasing the intricate mechanics within a sleek, round case.',
+          'RM 33-02 Automatic, a modern reinterpretation of the classic round watch. a fusion of technical innovation and timeless design.',
       date: 'Sponsored',
       imageUrl:
           'https://scontent.fmnl17-7.fna.fbcdn.net/v/t39.30808-6/548052505_1183928787092302_2665126804371812338_n.jpg?stp=dst-jpg_s590x590_tt6&_nc_cat=108&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeEisv9cRbWRKN-2los3bR2SEfV6A1P2bhoR9XoDU_ZuGmvmryzhBaMLEaD6daE1DFRPwxhCf5KbWCc_WnZbfupB&_nc_ohc=V-kK0yIMKxMQ7kNvwGGsUgZ&_nc_oc=Adl9ZrnZCSZTGO22qy3X1WK6cQQeZAUGjSiOsCFdnXYefOPvQBIEgrFh7kK9-OvZTvA&_nc_zt=23&_nc_ht=scontent.fmnl17-7.fna&_nc_gid=hP_rfxMV7S0mX173DAj9Iw&oh=00_Afup7o2VpgFooSgo7kTK-3agesm__gYUSOF5NwgOGW8vRA&oe=69865192',
@@ -193,7 +193,7 @@ List<Widget> carouselItems() {
       userName: 'Patek Philippe',
       postContent:
           'aquanaut luau 5268/200R-001'
-          ' A limited edition of 300 pieces celebrating the 20th anniversary of the Aquanaut collection, the Ref. 5268/200R-001 Luau features a rose gold case with a brown dial adorned with a tropical motif and a matching brown composite strap.',
+          ' A limited edition of 300 pieces celebrating the 20th anniversary of the Aquanaut collection, the Ref. 5268/200R-001 Luau features a rose gold case with a brown dial adorned with a tropical motif.',
       date: 'Sponsored',
       imageUrl:
           'https://cdn.shopify.com/s/files/1/0612/0354/6292/files/Patek_Philippe_Aquanaut_Black.jpg',

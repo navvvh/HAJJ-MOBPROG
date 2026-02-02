@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:cached_network_image/cached_network_image.dart'; // Import added
 import '../widgets/custom_font.dart';
 import '../widgets/custom_button.dart';
-import '../widgets/post_card.dart'; 
+import '../widgets/post_card.dart';
 import '../widgets/constants.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -28,23 +29,28 @@ class _ProfileScreenState extends State<ProfileScreen> {
       'postContent': 'mALUPITONNNNN',
       'date': '4 hours ago',
       'likes': 150,
-      'profileImage': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQZ_mJr_kAUVEwfxtkHCQ6JbeVRYARCO2LxQ&s',
-      'postImageUrl': 'https://i.redd.it/malupiton-hahaha-v0-wmgp2872lfpd1.jpg?width=720&format=pjpg&auto=webp&s=8e49da6db41187895a71d8e7db3d60dc6ec92c51',
+      'profileImage':
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQZ_mJr_kAUVEwfxtkHCQ6JbeVRYARCO2LxQ&s',
+      'postImageUrl':
+          'https://i.redd.it/malupiton-hahaha-v0-wmgp2872lfpd1.jpg?width=720&format=pjpg&auto=webp&s=8e49da6db41187895a71d8e7db3d60dc6ec92c51',
     },
     {
       'userName': 'Vhan Hajj A. Macaraig',
       'postContent': 'AMEN',
       'date': '6 days ago',
       'likes': 3,
-      'profileImage': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQZ_mJr_kAUVEwfxtkHCQ6JbeVRYARCO2LxQ&s',
-      'postImageUrl': 'https://i.redd.it/malupiton-hahaha-v0-wmgp2872lfpd1.jpg?width=720&format=pjpg&auto=webp&s=8e49da6db41187895a71d8e7db3d60dc6ec92c51',
+      'profileImage':
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQZ_mJr_kAUVEwfxtkHCQ6JbeVRYARCO2LxQ&s',
+      'postImageUrl':
+          'https://i.redd.it/malupiton-hahaha-v0-wmgp2872lfpd1.jpg?width=720&format=pjpg&auto=webp&s=8e49da6db41187895a71d8e7db3d60dc6ec92c51',
     },
     {
       'userName': 'Vhan Hajj A. Macaraig',
       'postContent': 'narito ako',
       'date': '6 days ago',
       'likes': 3,
-      'profileImage': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQZ_mJr_kAUVEwfxtkHCQ6JbeVRYARCO2LxQ&s',
+      'profileImage':
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQZ_mJr_kAUVEwfxtkHCQ6JbeVRYARCO2LxQ&s',
       'postImageUrl': "",
     },
   ];
@@ -68,7 +74,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
           decoration: BoxDecoration(
             color: Colors.grey[300],
             image: const DecorationImage(
-              image: NetworkImage("https://assets.vogue.com/photos/69022417bcffe9126391ad61/master/w_2560%2Cc_limit/GettyImages-2151811666.jpg"), 
+              // Updated to CachedNetworkImageProvider
+              image: CachedNetworkImageProvider(
+                "https://assets.vogue.com/photos/69022417bcffe9126391ad61/master/w_2560%2Cc_limit/GettyImages-2151811666.jpg",
+              ),
               fit: BoxFit.cover,
             ),
           ),
@@ -80,11 +89,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
             alignment: Alignment.center,
             children: [
               CircleAvatar(
-                radius: ScreenUtil().setSp(55), 
+                radius: ScreenUtil().setSp(55),
                 backgroundColor: Colors.white,
-                child: CircleAvatar(
-                  radius: ScreenUtil().setSp(50),
-                  backgroundImage: const NetworkImage("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQZ_mJr_kAUVEwfxtkHCQ6JbeVRYARCO2LxQ&s"), 
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(ScreenUtil().setSp(50)),
+                  child: CachedNetworkImage(
+                    // Updated to CachedNetworkImage
+                    imageUrl:
+                        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQZ_mJr_kAUVEwfxtkHCQ6JbeVRYARCO2LxQ&s",
+                    width: ScreenUtil().setSp(100),
+                    height: ScreenUtil().setSp(100),
+                    fit: BoxFit.cover,
+                    placeholder: (context, url) =>
+                        const CircularProgressIndicator(),
+                    errorWidget: (context, url, error) =>
+                        const Icon(Icons.person),
+                  ),
                 ),
               ),
               Positioned(
@@ -116,7 +136,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           CustomFont(
             text: widget.username ?? defaultName,
             fontWeight: FontWeight.bold,
-            fontSize: ScreenUtil().setSp(22), 
+            fontSize: ScreenUtil().setSp(22),
             color: Colors.black,
           ),
           SizedBox(height: ScreenUtil().setHeight(5)),
@@ -181,7 +201,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               fontColor: Colors.white,
               onPressed: () {
                 setState(() {
-                  followers++; 
+                  followers++;
                 });
               },
             ),
@@ -246,29 +266,38 @@ class _ProfileScreenState extends State<ProfileScreen> {
         itemBuilder: (context, index) {
           return Container(
             color: Colors.grey[300],
-            child: Image.network(
-              profilePhotos[index],
+            child: CachedNetworkImage(
+              // Updated to CachedNetworkImage
+              imageUrl: profilePhotos[index],
               fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) => const Icon(Icons.broken_image, color: Colors.grey),
+              placeholder: (context, url) => const Center(
+                child: SizedBox(
+                  width: 20,
+                  height: 20,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                ),
+              ),
+              errorWidget: (context, url, error) =>
+                  const Icon(Icons.broken_image, color: Colors.grey),
             ),
           );
         },
       ),
     );
   }
-  
+
   Widget _buildPostsTab() {
     return ListView.builder(
       itemCount: profilePosts.length,
       itemBuilder: (context, index) {
         final post = profilePosts[index];
-        return PostCard( 
+        return PostCard(
           userName: post['userName']!,
           postContent: post['postContent']!,
           date: post['date']!,
           numOfLikes: post['likes'] as int,
-          profileImageUrl: post['profileImage']!, 
-          imageUrl: post['postImageUrl'] ?? "",    
+          profileImageUrl: post['profileImage']!,
+          imageUrl: post['postImageUrl'] ?? "",
         );
       },
     );
@@ -287,7 +316,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _buildCoverAndProfile(),
-                    SizedBox(height: ScreenUtil().setHeight(65)), 
+                    SizedBox(height: ScreenUtil().setHeight(65)),
                     _buildProfileDetails(),
                     SizedBox(height: ScreenUtil().setHeight(15)),
                     _buildStats(),
@@ -302,9 +331,27 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   TabBar(
                     indicatorColor: FB_DARK_PRIMARY,
                     tabs: [
-                      Tab(child: CustomFont(text: 'Posts', fontSize: ScreenUtil().setSp(15), color: Colors.black)),
-                      Tab(child: CustomFont(text: 'About', fontSize: ScreenUtil().setSp(15), color: Colors.black)),
-                      Tab(child: CustomFont(text: 'Photos', fontSize: ScreenUtil().setSp(15), color: Colors.black)),
+                      Tab(
+                        child: CustomFont(
+                          text: 'Posts',
+                          fontSize: ScreenUtil().setSp(15),
+                          color: Colors.black,
+                        ),
+                      ),
+                      Tab(
+                        child: CustomFont(
+                          text: 'About',
+                          fontSize: ScreenUtil().setSp(15),
+                          color: Colors.black,
+                        ),
+                      ),
+                      Tab(
+                        child: CustomFont(
+                          text: 'Photos',
+                          fontSize: ScreenUtil().setSp(15),
+                          color: Colors.black,
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -313,11 +360,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ];
           },
           body: TabBarView(
-            children: [
-              _buildPostsTab(),
-              _buildAboutTab(),    
-              _buildPhotosTab(),   
-            ],
+            children: [_buildPostsTab(), _buildAboutTab(), _buildPhotosTab()],
           ),
         ),
       ),
@@ -333,12 +376,17 @@ class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
   @override
   double get maxExtent => _tabBar.preferredSize.height;
   @override
-  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
+  Widget build(
+    BuildContext context,
+    double shrinkOffset,
+    bool overlapsContent,
+  ) {
     return Container(
-      color: Theme.of(context).scaffoldBackgroundColor, 
+      color: Theme.of(context).scaffoldBackgroundColor,
       child: _tabBar,
     );
   }
+
   @override
   bool shouldRebuild(_SliverAppBarDelegate oldDelegate) => false;
 }
