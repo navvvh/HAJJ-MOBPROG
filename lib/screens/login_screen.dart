@@ -14,11 +14,18 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  TextEditingController usernameController = TextEditingController();
-  TextEditingController passwordController = TextEditingController();
+  final TextEditingController usernameController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
 
   bool _isObscure = true;
+
+  @override
+  void dispose() {
+    usernameController.dispose();
+    passwordController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -32,14 +39,11 @@ class _LoginScreenState extends State<LoginScreen> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                // TOP BAR
                 Container(
                   width: ScreenUtil().screenWidth,
                   height: ScreenUtil().setHeight(40),
                   color: FB_DARK_PRIMARY,
                 ),
-
-                // BODY
                 Padding(
                   padding: EdgeInsets.symmetric(
                     horizontal: ScreenUtil().setWidth(25),
@@ -50,10 +54,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         'assets/images/NUCCITLogo_Black.png',
                         height: ScreenUtil().setHeight(200),
                       ),
-
                       SizedBox(height: ScreenUtil().setHeight(30)),
-
-                      // USERNAME
                       CustomTextFormField(
                         height: ScreenUtil().setHeight(10),
                         width: ScreenUtil().setWidth(10),
@@ -66,10 +67,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         hintTextSize: ScreenUtil().setSp(15),
                         hintText: 'Username',
                       ),
-
                       SizedBox(height: ScreenUtil().setHeight(10)),
-
-                      // PASSWORD
                       CustomTextFormField(
                         height: ScreenUtil().setHeight(10),
                         width: ScreenUtil().setWidth(10),
@@ -96,26 +94,35 @@ class _LoginScreenState extends State<LoginScreen> {
                         hintTextSize: ScreenUtil().setSp(15),
                         hintText: 'Password',
                       ),
-
                       SizedBox(height: ScreenUtil().setHeight(50)),
-
-                      // LOGIN BUTTON
                       CustomInkwellButton(
                         onTap: () {
-                          // SIMPLE VALIDATION LANG
                           if (_formKey.currentState!.validate()) {
                             _formKey.currentState!.save();
 
-                            Navigator.pushReplacementNamed(
-                              context,
-                              '/home',
-                              arguments: usernameController.text,
-                            );
+                            const String correctUsername = "Hajjima";
+                            const String correctPassword = "password123";
+
+                            if (usernameController.text == correctUsername &&
+                                passwordController.text == correctPassword) {
+                              Navigator.pushReplacementNamed(
+                                context,
+                                '/home',
+                                arguments: usernameController.text,
+                              );
+                            } else {
+                              customDialog(
+                                context,
+                                title: 'Login Failed',
+                                content:
+                                    'The username and password you entered do not match our records.',
+                              );
+                            }
                           } else {
                             customDialog(
                               context,
                               title: 'Error',
-                              content: 'Please fill in all fields.',
+                              content: 'Please fill in all required fields.',
                             );
                           }
                         },
@@ -127,8 +134,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     ],
                   ),
                 ),
-
-                // BOTTOM BAR
                 Container(
                   width: ScreenUtil().screenWidth,
                   height: ScreenUtil().setHeight(40),
@@ -144,8 +149,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
                       GestureDetector(
-                        onTap: () =>
-                            Navigator.pushNamed(context, '/register'),
+                        onTap: () => Navigator.pushNamed(context, '/register'),
                         child: Text(
                           'Register here',
                           style: TextStyle(

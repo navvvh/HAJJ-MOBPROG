@@ -24,6 +24,7 @@ flutter:
   assets:
     - assets/images/NUCCITLogo_Black.png
     - assets/images/NUCCITLogo_White.png
+    - assets/images/Hajjima.png
     - assets/images/owl.jpg
   fonts:
     - family: Klavika
